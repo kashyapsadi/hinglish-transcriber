@@ -4,7 +4,7 @@ import os
 
 st.set_page_config(page_title="Hinglish Transcriber", page_icon="📝")
 st.title("📝 Audio to Hinglish Captions")
-st.subheader("Timestamps ke saath Transcription")
+st.subheader("Transcriptions with Timestamps")
 
 # Load model
 @st.cache_resource
@@ -14,7 +14,7 @@ def load_model():
 
 model = load_model()
 
-uploaded_file = st.file_uploader("Apni audio file upload karein (.mp3, .wav)", type=["mp3", "wav"])
+uploaded_file = st.file_uploader("Upload your audio file (.mp3, .wav)", type=["mp3", "wav"])
 
 if uploaded_file is not None:
     # Save file temporary
@@ -25,7 +25,7 @@ if uploaded_file is not None:
     st.audio(uploaded_file)
 
     if st.button("Generate Captions"):
-        with st.spinner("AI audio sun raha hai aur Hinglish mein likh raha hai..."):
+        with st.spinner("We are listening. Pratiksha kariye thora..."):
             try:
                 # EDITED LINE: Forced language to 'hi' and added a stronger Hinglish prompt
                 result = model.transcribe(
